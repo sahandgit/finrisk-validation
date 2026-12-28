@@ -1,0 +1,264 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>FinRisk | Validation Report</title><style>body{font-family:system-ui;max-width:1180px;margin:45px auto;padding:20px;color:#182339}
+h1,h2{color:#0d4d60}table{border-collapse:collapse;font-size:.83rem;display:block;overflow-x:auto}
+td,th{padding:8px;border-bottom:1px solid #ddd;text-align:right}th{background:#e6f3f4}img{max-width:100%}
+aside{background:#edf3fa;padding:15px}section{margin:28px 0}</style>
+<h1>FinRisk | Validation Report</h1><aside>Data: <b>real</b> | Run efc86824248a. Educational demonstration, not a bank-approved or regulatory model.</aside>
+<section><h2>Credit discrimination and reliability</h2><p>Distinct training, calibration, reference and final test groups; UCI is cross-sectional, not an out-of-time test.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>mode</th>
+      <th>auc</th>
+      <th>average_precision</th>
+      <th>brier</th>
+      <th>log_loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>logistic</td>
+      <td>raw</td>
+      <td>0.7196</td>
+      <td>0.4917</td>
+      <td>0.1469</td>
+      <td>0.4713</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>calibrated</td>
+      <td>0.7196</td>
+      <td>0.4917</td>
+      <td>0.1473</td>
+      <td>0.4711</td>
+    </tr>
+    <tr>
+      <td>hist_gradient_boosting</td>
+      <td>raw</td>
+      <td>0.7722</td>
+      <td>0.5493</td>
+      <td>0.1361</td>
+      <td>0.4336</td>
+    </tr>
+    <tr>
+      <td>hist_gradient_boosting</td>
+      <td>calibrated</td>
+      <td>0.7722</td>
+      <td>0.5493</td>
+      <td>0.1361</td>
+      <td>0.4336</td>
+    </tr>
+  </tbody>
+</table><img src="calibration.png" alt="Credit reliability curves"><h3>Subgroup monitoring (audit only)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>group</th>
+      <th>n</th>
+      <th>observed</th>
+      <th>predicted</th>
+      <th>brier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>logistic</td>
+      <td>SEX=1</td>
+      <td>1758</td>
+      <td>0.2366</td>
+      <td>0.2239</td>
+      <td>0.1579</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>SEX=2</td>
+      <td>2742</td>
+      <td>0.2112</td>
+      <td>0.2178</td>
+      <td>0.1405</td>
+    </tr>
+    <tr>
+      <td>hist_gradient_boosting</td>
+      <td>SEX=1</td>
+      <td>1758</td>
+      <td>0.2366</td>
+      <td>0.2204</td>
+      <td>0.1480</td>
+    </tr>
+    <tr>
+      <td>hist_gradient_boosting</td>
+      <td>SEX=2</td>
+      <td>2742</td>
+      <td>0.2112</td>
+      <td>0.2148</td>
+      <td>0.1285</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>Calibration-aware credit stress</h2><p>Illustrative ECL, source units; TWD for UCI / synthetic units for fixture. Only bin-residual sampling uncertainty is represented; EAD and LGD are assumed.</p>
+<img src="stress.png" alt="Credit stress envelope"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>point</th>
+      <th>adjusted_low</th>
+      <th>adjusted_median</th>
+      <th>adjusted_high</th>
+      <th>stress_point</th>
+      <th>stress_low</th>
+      <th>stress_median</th>
+      <th>stress_high</th>
+      <th>lgd</th>
+      <th>stress_lgd</th>
+      <th>ead_multiplier</th>
+      <th>odds_multiplier</th>
+      <th>draws</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>logistic</td>
+      <td>30,203,769.5421</td>
+      <td>28,158,976.0397</td>
+      <td>30,216,223.9399</td>
+      <td>32,573,747.1383</td>
+      <td>62,044,463.8388</td>
+      <td>57,159,791.3080</td>
+      <td>61,231,779.2161</td>
+      <td>65,595,819.0644</td>
+      <td>0.4500</td>
+      <td>0.5500</td>
+      <td>1.1500</td>
+      <td>1.7500</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>hist_gradient_boosting</td>
+      <td>29,592,532.6023</td>
+      <td>27,321,326.8601</td>
+      <td>29,199,939.5494</td>
+      <td>30,885,877.9079</td>
+      <td>58,493,795.1709</td>
+      <td>53,428,570.0104</td>
+      <td>57,030,501.4160</td>
+      <td>60,266,048.2988</td>
+      <td>0.4500</td>
+      <td>0.5500</td>
+      <td>1.1500</td>
+      <td>1.7500</td>
+      <td>300</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>Market model validation</h2><p>Rolling window of 250 trading days; 1 of 100 GARCH fits used a documented fallback.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>n</th>
+      <th>exceptions</th>
+      <th>expected</th>
+      <th>rate</th>
+      <th>kupiec_p</th>
+      <th>independence_p</th>
+      <th>conditional_p</th>
+      <th>pinball</th>
+      <th>mean_es</th>
+      <th>actual_tail_mean</th>
+      <th>es_on_exceptions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>garch_normal</td>
+      <td>1993</td>
+      <td>36</td>
+      <td>19.9300</td>
+      <td>0.0181</td>
+      <td>0.0012</td>
+      <td>0.6820</td>
+      <td>0.0047</td>
+      <td>126.9207</td>
+      <td>9,712.6966</td>
+      <td>9,957.2080</td>
+      <td>8,767.5727</td>
+    </tr>
+    <tr>
+      <td>gaussian_mc</td>
+      <td>1993</td>
+      <td>27</td>
+      <td>19.9300</td>
+      <td>0.0135</td>
+      <td>0.1310</td>
+      <td>0.0534</td>
+      <td>0.0495</td>
+      <td>130.0935</td>
+      <td>10,180.0622</td>
+      <td>11,329.1560</td>
+      <td>9,558.3476</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>1993</td>
+      <td>23</td>
+      <td>19.9300</td>
+      <td>0.0115</td>
+      <td>0.4999</td>
+      <td>0.2672</td>
+      <td>0.4304</td>
+      <td>133.3347</td>
+      <td>11,761.4322</td>
+      <td>11,460.9683</td>
+      <td>10,341.4619</td>
+    </tr>
+  </tbody>
+</table><img src="market.png" alt="Chronological VaR and exceptions"><h3>FX stress</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>scenario</th>
+      <th>return_shock</th>
+      <th>loss</th>
+      <th>stressed_rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FX return -10%</td>
+      <td>-0.1000</td>
+      <td>100,000.0000</td>
+      <td>1.2335</td>
+    </tr>
+    <tr>
+      <td>FX return -5%</td>
+      <td>-0.0500</td>
+      <td>50,000.0000</td>
+      <td>1.3021</td>
+    </tr>
+    <tr>
+      <td>FX return -2%</td>
+      <td>-0.0250</td>
+      <td>25,000.0000</td>
+      <td>1.3363</td>
+    </tr>
+    <tr>
+      <td>FX return +2%</td>
+      <td>0.0250</td>
+      <td>-25,000.0000</td>
+      <td>1.4049</td>
+    </tr>
+    <tr>
+      <td>FX return +5%</td>
+      <td>0.0500</td>
+      <td>-50,000.0000</td>
+      <td>1.4391</td>
+    </tr>
+    <tr>
+      <td>FX return +10%</td>
+      <td>0.1000</td>
+      <td>-100,000.0000</td>
+      <td>1.5077</td>
+    </tr>
+  </tbody>
+</table></section>
+<p>All metrics generated from the run; no business efficacy or regulatory approval is implied.</p></html>

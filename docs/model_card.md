@@ -1,0 +1,9 @@
+# Model card, revision 0.1
+
+Purpose: demonstrate reproducible, transparent challenger model comparison, calibration and risk validation. Users: researchers and engineers exploring methods; not underwriters, traders, consumers, or regulators making real decisions.
+
+Credit: non-sensitive financial/payment variables only, audit split uses dataset sex category without predictive use. This does not prove fairness or absence of proxies; demographic values may be outdated/limited, and representativeness is weak. No protected-attribute decision thresholds. Taiwan 2005 data are old, cross-sectional, cannot validate Canadian borrowers, and lack realized LGD, reliable EAD labels or a long panel. Report raw vs calibrated discrimination, precision and probability scores; no recommendation to approve/deny individuals. The calibration bootstrap is not a formal prediction interval.
+
+Market: one FX pair, rebalanced hypothetical exposure, simplistic linear loss, no costs/correlation/liquidity/hedging; sample spans several regimes but one period and one asset only. Gaussian models may understate heavy tails. The observed GARCH under-coverage is a model-risk finding; not a passing model. Stress shocks are illustrative and not calibrated bank stress scenarios. No formal ES validation.
+
+Governance: immutable run identifier (data hashes, parameters and software revision), output metadata, preserved backtest failures, model comparison, split isolation and automated tests. Run registry uses SQLite transaction and no borrower records. Independent reviewer, controls testing, business and legal review, monitoring/threshold governance, data ownership, fairness analysis and actual validation remain necessary before any real-world use. Project code is AI-assisted; candidate should review and be ready to explain methods honestly.

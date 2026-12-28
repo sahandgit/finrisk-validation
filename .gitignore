@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+data/*
+!data/.gitkeep
+outputs/
+example_output/risk.db
+example_output/market_forecasts.csv
